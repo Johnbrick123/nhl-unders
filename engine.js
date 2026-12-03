@@ -28,7 +28,8 @@ function makeEngine(DATA){
   const lowGood=(v,s)=>v==null?null:clamp((s.max-v)/(s.max-s.min)*100);
   const highGood=(v,s)=>v==null?null:clamp((v-s.min)/(s.max-s.min)*100);
 
-  const norm=s=>(s||'').toLowerCase().replace(/[^a-z]/g,'');
+  // Name matching across sources: strip accents first (Montréal vs Montreal, Meriläinen vs Merilainen), then keep a-z only.
+  const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
   const nameToAb={}; for(const a of AB)nameToAb[norm(T[a].name)]=a;
   function projectedStarter(date,ab){
     const day=(DATA.starters||{})[date]||{};

@@ -1,14 +1,15 @@
 name: Daily board + accuracy scan
 
-# Hourly on game days: rebuild the board with the latest starting goalies, log each
-# game's pregame row (frozen at puck drop), grade finished games, scan accuracy and
+# Every 30 minutes on game days: rebuild the board with the latest starting goalies, log
+# each game's pregame row (frozen at puck drop), grade finished games, scan accuracy and
 # data health, and open/close GitHub issues for anything that needs you.
-# GitHub cron is UTC and often runs late; hourly runs cover the slate either way.
+# GitHub cron is UTC and often runs late; two runs an hour catch goalie changes faster.
+# Each run takes about half a minute.
 
 on:
   schedule:
-    - cron: '10 13-23 * * *'   # 9:10am-7:10pm ET (EDT)
-    - cron: '10 0-3 * * *'     # 8:10pm-11:10pm ET
+    - cron: '10,40 13-23 * * *'   # 9:10am-7:40pm ET (EDT)
+    - cron: '10,40 0-3 * * *'     # 8:10pm-11:40pm ET
   workflow_dispatch: {}
 
 permissions:

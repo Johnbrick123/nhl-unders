@@ -13,7 +13,7 @@ multi-season backtest every week, and adjusts its weights when the data says so.
 
 ## What runs on its own
 
-**Hourly, 9am–11pm ET** (`.github/workflows/daily.yml`)
+**Every 30 minutes, 9am–11pm ET** (`.github/workflows/daily.yml`)
 1. `build.py` pulls the latest data and rebuilds the board.
 2. It saves each of today's games to `monitor/log_<season>.csv`. A row keeps updating
    until puck drop (so it picks up confirmed goalies), then never changes. Since 2026-11-24
