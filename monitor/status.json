@@ -3,7 +3,7 @@
  "logged": 1038,
  "graded": 1012,
  "today": "2026-12-12",
- "built": "2026-12-12 01:30",
+ "built": "2026-12-12 09:43",
  "model_version": 1,
  "weights": {
   "goalie": 0.2,
@@ -199,8 +199,8 @@
    "right": 175
   },
   "Default": {
-   "n": 66,
-   "right": 18
+   "n": 68,
+   "right": 19
   }
  },
  "days": [
@@ -208,11 +208,11 @@
    "date": "2026-12-12",
    "rows": 26,
    "graded": 0,
-   "proj": 3.082692307692308,
+   "proj": 3.0732692307692306,
    "goals": null,
    "red_n": 0,
    "red_under": 0,
-   "default_goalies": 1
+   "default_goalies": 0
   },
   {
    "date": "2026-12-11",
