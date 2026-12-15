@@ -1,5 +1,5 @@
 {
- "n": 14082,
+ "n": 14180,
  "seasons": [
   "2021-22",
   "2022-23",
@@ -9,333 +9,333 @@
   "2026-27 (to date)"
  ],
  "current": "2026-27 (to date)",
- "current_n": 962,
- "data_through": "2026-12-06",
+ "current_n": 1060,
+ "data_through": "2026-12-13",
  "base_over": 0.5989,
- "base_goals": 3.088,
+ "base_goals": 3.089,
  "inputs": [
   {
    "label": "Team GF/G",
    "group": "team",
-   "rho": 0.132,
-   "auc": 0.5684,
+   "rho": 0.1314,
+   "auc": 0.5681,
    "binary": false,
    "low_over": 0.5215,
-   "high_over": 0.6674,
-   "low_goals": 2.783,
+   "high_over": 0.6671,
+   "low_goals": 2.784,
    "high_goals": 3.365
   },
   {
    "label": "Team xGF/G",
    "group": "team",
-   "rho": 0.1259,
-   "auc": 0.5642,
+   "rho": 0.126,
+   "auc": 0.564,
    "binary": false,
-   "low_over": 0.5137,
-   "high_over": 0.6738,
-   "low_goals": 2.742,
-   "high_goals": 3.391
+   "low_over": 0.5145,
+   "high_over": 0.6728,
+   "low_goals": 2.745,
+   "high_goals": 3.392
   },
   {
    "label": "Team shots/G",
    "group": "team",
-   "rho": 0.101,
-   "auc": 0.5523,
+   "rho": 0.1005,
+   "auc": 0.5521,
    "binary": false,
-   "low_over": 0.5414,
-   "high_over": 0.6745,
+   "low_over": 0.5423,
+   "high_over": 0.6752,
    "low_goals": 2.864,
-   "high_goals": 3.378
+   "high_goals": 3.38
   },
   {
    "label": "Team Sh%",
    "group": "team",
-   "rho": 0.0661,
-   "auc": 0.5342,
+   "rho": 0.0654,
+   "auc": 0.5339,
    "binary": false,
-   "low_over": 0.5513,
-   "high_over": 0.6294,
-   "low_goals": 2.873,
-   "high_goals": 3.197
+   "low_over": 0.5515,
+   "high_over": 0.6287,
+   "low_goals": 2.875,
+   "high_goals": 3.193
   },
   {
    "label": "Team PP goals/G",
    "group": "team",
-   "rho": 0.0989,
-   "auc": 0.5512,
+   "rho": 0.0992,
+   "auc": 0.5515,
    "binary": false,
-   "low_over": 0.5335,
-   "high_over": 0.6688,
-   "low_goals": 2.852,
-   "high_goals": 3.375
+   "low_over": 0.5328,
+   "high_over": 0.6693,
+   "low_goals": 2.851,
+   "high_goals": 3.377
   },
   {
    "label": "Goals L5",
    "group": "team",
-   "rho": 0.0622,
-   "auc": 0.5288,
+   "rho": 0.0618,
+   "auc": 0.5284,
    "binary": false,
-   "low_over": 0.5655,
-   "high_over": 0.6275,
-   "low_goals": 2.943,
-   "high_goals": 3.23
+   "low_over": 0.5645,
+   "high_over": 0.6277,
+   "low_goals": 2.941,
+   "high_goals": 3.235
   },
   {
    "label": "Goals L10",
    "group": "team",
-   "rho": 0.08,
+   "rho": 0.0801,
    "auc": 0.541,
    "binary": false,
-   "low_over": 0.549,
-   "high_over": 0.643,
-   "low_goals": 2.887,
-   "high_goals": 3.288
+   "low_over": 0.5488,
+   "high_over": 0.6415,
+   "low_goals": 2.888,
+   "high_goals": 3.285
   },
   {
    "label": "Luck (GF \u00f7 xGF)",
    "group": "team",
-   "rho": 0.0268,
-   "auc": 0.5159,
+   "rho": 0.0261,
+   "auc": 0.5158,
    "binary": false,
-   "low_over": 0.5694,
-   "high_over": 0.617,
-   "low_goals": 2.96,
-   "high_goals": 3.146
+   "low_over": 0.5698,
+   "high_over": 0.616,
+   "low_goals": 2.962,
+   "high_goals": 3.14
   },
   {
    "label": "Offense rating",
    "group": "team",
-   "rho": 0.137,
-   "auc": 0.5704,
+   "rho": 0.1367,
+   "auc": 0.5702,
    "binary": false,
-   "low_over": 0.5197,
-   "high_over": 0.683,
-   "low_goals": 2.769,
-   "high_goals": 3.419
+   "low_over": 0.5201,
+   "high_over": 0.6834,
+   "low_goals": 2.77,
+   "high_goals": 3.423
   },
   {
    "label": "Opp xGA/G",
    "group": "opp",
-   "rho": 0.1282,
-   "auc": 0.5621,
+   "rho": 0.1294,
+   "auc": 0.5629,
    "binary": false,
-   "low_over": 0.5367,
-   "high_over": 0.6748,
-   "low_goals": 2.812,
-   "high_goals": 3.425
+   "low_over": 0.5356,
+   "high_over": 0.6763,
+   "low_goals": 2.81,
+   "high_goals": 3.432
   },
   {
    "label": "Opp GA/G",
    "group": "opp",
-   "rho": 0.1366,
-   "auc": 0.5646,
+   "rho": 0.137,
+   "auc": 0.565,
    "binary": false,
    "low_over": 0.5328,
-   "high_over": 0.6897,
-   "low_goals": 2.779,
-   "high_goals": 3.49
+   "high_over": 0.6901,
+   "low_goals": 2.781,
+   "high_goals": 3.491
   },
   {
    "label": "Opp shots against/G",
    "group": "opp",
-   "rho": 0.1123,
-   "auc": 0.5527,
+   "rho": 0.1127,
+   "auc": 0.553,
    "binary": false,
-   "low_over": 0.5605,
-   "high_over": 0.6876,
-   "low_goals": 2.911,
-   "high_goals": 3.462
+   "low_over": 0.5599,
+   "high_over": 0.6879,
+   "low_goals": 2.907,
+   "high_goals": 3.461
   },
   {
    "label": "Opp PK goals allowed/G",
    "group": "opp",
-   "rho": 0.0554,
-   "auc": 0.5221,
+   "rho": 0.0555,
+   "auc": 0.5223,
    "binary": false,
-   "low_over": 0.584,
-   "high_over": 0.6326,
+   "low_over": 0.5843,
+   "high_over": 0.6336,
    "low_goals": 3.017,
-   "high_goals": 3.266
+   "high_goals": 3.269
   },
   {
    "label": "Opp goalie GSAx",
    "group": "opp",
    "rho": 0.0717,
-   "auc": 0.5348,
+   "auc": 0.535,
    "binary": false,
    "low_over": 0.5666,
-   "high_over": 0.65,
-   "low_goals": 2.922,
+   "high_over": 0.6506,
+   "low_goals": 2.924,
    "high_goals": 3.296
   },
   {
    "label": "Opp goalie factor (shrunk)",
    "group": "opp",
-   "rho": 0.0675,
-   "auc": 0.5325,
+   "rho": 0.0676,
+   "auc": 0.5328,
    "binary": false,
    "low_over": 0.5659,
-   "high_over": 0.6496,
-   "low_goals": 2.932,
-   "high_goals": 3.298
+   "high_over": 0.6502,
+   "low_goals": 2.934,
+   "high_goals": 3.297
   },
   {
    "label": "PP vs PK matchup",
    "group": "matchup",
-   "rho": 0.1114,
-   "auc": 0.5534,
+   "rho": 0.1118,
+   "auc": 0.5538,
    "binary": false,
-   "low_over": 0.5389,
-   "high_over": 0.666,
-   "low_goals": 2.837,
-   "high_goals": 3.411
+   "low_over": 0.5384,
+   "high_over": 0.6664,
+   "low_goals": 2.839,
+   "high_goals": 3.412
   },
   {
    "label": "Home ice",
    "group": "spot",
-   "rho": 0.0573,
+   "rho": 0.0574,
    "auc": 0.521,
    "binary": true,
-   "yes_goals": 3.194,
+   "yes_goals": 3.195,
    "no_goals": 2.982,
-   "yes_over": 0.6191,
-   "no_over": 0.5788,
-   "yes_n": 7041
+   "yes_over": 0.619,
+   "no_over": 0.5787,
+   "yes_n": 7090
   },
   {
    "label": "Team on back-to-back",
    "group": "spot",
-   "rho": 0.049,
-   "auc": 0.5162,
+   "rho": 0.0499,
+   "auc": 0.5165,
    "binary": true,
-   "yes_goals": 3.123,
-   "no_goals": 2.895,
-   "yes_over": 0.6081,
-   "no_over": 0.548,
-   "yes_n": 11925
+   "yes_goals": 3.124,
+   "no_goals": 2.892,
+   "yes_over": 0.6082,
+   "no_over": 0.547,
+   "yes_n": 12010
   },
   {
    "label": "Opp on back-to-back",
    "group": "spot",
-   "rho": 0.0356,
-   "auc": 0.5089,
+   "rho": 0.0367,
+   "auc": 0.5093,
    "binary": true,
-   "yes_goals": 3.24,
+   "yes_goals": 3.245,
    "no_goals": 3.061,
-   "yes_over": 0.6268,
-   "no_over": 0.5939,
-   "yes_n": 2157
+   "yes_over": 0.6281,
+   "no_over": 0.5936,
+   "yes_n": 2170
   }
  ],
  "composites": [
   {
    "label": "Board score (current weights)",
-   "auc": 0.6009,
-   "rho": 0.1993,
+   "auc": 0.6013,
+   "rho": 0.1999,
    "quintiles": [
     {
      "q": 1,
-     "goals": 2.629,
-     "over": 0.4824,
-     "n": 2817
+     "goals": 2.628,
+     "over": 0.4817,
+     "n": 2836
     },
     {
      "q": 2,
-     "goals": 2.845,
+     "goals": 2.846,
      "over": 0.5451,
-     "n": 2816
+     "n": 2836
     },
     {
      "q": 3,
      "goals": 3.068,
-     "over": 0.5962,
-     "n": 2816
+     "over": 0.597,
+     "n": 2836
     },
     {
      "q": 4,
-     "goals": 3.287,
-     "over": 0.6562,
-     "n": 2816
+     "goals": 3.292,
+     "over": 0.6566,
+     "n": 2836
     },
     {
      "q": 5,
-     "goals": 3.612,
-     "over": 0.7146,
-     "n": 2817
+     "goals": 3.61,
+     "over": 0.714,
+     "n": 2836
     }
    ]
   },
   {
    "label": "Projected goals",
-   "auc": 0.6011,
-   "rho": 0.2048,
+   "auc": 0.6015,
+   "rho": 0.2054,
    "quintiles": [
     {
      "q": 1,
-     "goals": 2.623,
-     "over": 0.486,
-     "n": 2817
+     "goals": 2.62,
+     "over": 0.4848,
+     "n": 2836
     },
     {
      "q": 2,
-     "goals": 2.869,
-     "over": 0.5472,
-     "n": 2816
+     "goals": 2.872,
+     "over": 0.5476,
+     "n": 2836
     },
     {
      "q": 3,
-     "goals": 2.991,
-     "over": 0.5884,
-     "n": 2816
+     "goals": 2.993,
+     "over": 0.5889,
+     "n": 2836
     },
     {
      "q": 4,
-     "goals": 3.32,
+     "goals": 3.325,
      "over": 0.6541,
-     "n": 2816
+     "n": 2836
     },
     {
      "q": 5,
-     "goals": 3.637,
-     "over": 0.7188,
-     "n": 2817
+     "goals": 3.635,
+     "over": 0.719,
+     "n": 2836
     }
    ]
   },
   {
    "label": "Your original sheet",
-   "auc": 0.5682,
-   "rho": 0.1303,
+   "auc": 0.568,
+   "rho": 0.1299,
    "quintiles": [
     {
      "q": 1,
-     "goals": 2.799,
-     "over": 0.524,
-     "n": 2817
+     "goals": 2.797,
+     "over": 0.5233,
+     "n": 2836
     },
     {
      "q": 2,
-     "goals": 2.912,
-     "over": 0.5515,
-     "n": 2816
+     "goals": 2.914,
+     "over": 0.5522,
+     "n": 2836
     },
     {
      "q": 3,
-     "goals": 3.1,
-     "over": 0.6087,
-     "n": 2816
+     "goals": 3.103,
+     "over": 0.609,
+     "n": 2836
     },
     {
      "q": 4,
-     "goals": 3.194,
-     "over": 0.6317,
-     "n": 2816
+     "goals": 3.197,
+     "over": 0.6322,
+     "n": 2836
     },
     {
      "q": 5,
-     "goals": 3.436,
-     "over": 0.6787,
-     "n": 2817
+     "goals": 3.433,
+     "over": 0.6777,
+     "n": 2836
     }
    ]
   }
@@ -343,71 +343,71 @@
  "deciles": [
   {
    "d": 1,
-   "goals": 2.517,
-   "over": 0.4549,
+   "goals": 2.513,
+   "over": 0.4535,
    "lo": 0.1,
    "hi": 26.0
   },
   {
    "d": 2,
-   "goals": 2.741,
+   "goals": 2.743,
    "over": 0.5099,
    "lo": 26.0,
    "hi": 33.3
   },
   {
    "d": 3,
-   "goals": 2.783,
-   "over": 0.5277,
+   "goals": 2.779,
+   "over": 0.5261,
    "lo": 33.3,
    "hi": 38.5
   },
   {
    "d": 4,
-   "goals": 2.906,
-   "over": 0.5625,
+   "goals": 2.914,
+   "over": 0.5642,
    "lo": 38.5,
    "hi": 43.4
   },
   {
    "d": 5,
-   "goals": 2.991,
-   "over": 0.5831,
+   "goals": 2.989,
+   "over": 0.5832,
    "lo": 43.4,
    "hi": 48.2
   },
   {
    "d": 6,
-   "goals": 3.145,
-   "over": 0.6094,
+   "goals": 3.148,
+   "over": 0.6107,
    "lo": 48.2,
-   "hi": 52.8
+   "hi": 52.9
   },
   {
    "d": 7,
-   "goals": 3.243,
-   "over": 0.6392,
-   "lo": 52.8,
-   "hi": 58.0
+   "goals": 3.239,
+   "over": 0.6382,
+   "lo": 52.9,
+   "hi": 58.1
   },
   {
    "d": 8,
-   "goals": 3.331,
-   "over": 0.6733,
-   "lo": 58.0,
+   "goals": 3.345,
+   "over": 0.6749,
+   "lo": 58.1,
    "hi": 63.9
   },
   {
    "d": 9,
-   "goals": 3.512,
-   "over": 0.6889,
+   "goals": 3.51,
+   "over": 0.6883,
    "lo": 63.9,
    "hi": 72.3
   },
   {
    "d": 10,
-   "goals": 3.712,
-   "over": 0.7402,
+   "goals": 3.71,
+   "over": 0.7398,
    "lo": 72.3,
    "hi": 100.0
   }
@@ -415,90 +415,90 @@
  "bands": [
   {
    "band": "<30",
-   "goals": 2.609,
-   "over": 0.4766,
-   "n": 2090
+   "goals": 2.607,
+   "over": 0.4748,
+   "n": 2102
   },
   {
    "band": "30-40",
-   "goals": 2.775,
-   "over": 0.5253,
-   "n": 2551
+   "goals": 2.774,
+   "over": 0.5255,
+   "n": 2571
   },
   {
    "band": "40-50",
-   "goals": 2.978,
-   "over": 0.5792,
-   "n": 2954
+   "goals": 2.98,
+   "over": 0.5799,
+   "n": 2968
   },
   {
    "band": "50-60",
-   "goals": 3.241,
-   "over": 0.6371,
-   "n": 2783
+   "goals": 3.242,
+   "over": 0.6368,
+   "n": 2792
   },
   {
    "band": "60-70",
-   "goals": 3.42,
-   "over": 0.6837,
-   "n": 1973
+   "goals": 3.419,
+   "over": 0.683,
+   "n": 1997
   },
   {
    "band": "70+",
-   "goals": 3.691,
-   "over": 0.7308,
-   "n": 1731
+   "goals": 3.694,
+   "over": 0.7314,
+   "n": 1750
   }
  ],
  "calibration": [
   {
-   "pred": 0.4114,
-   "actual": 0.4473,
-   "n": 1214,
+   "pred": 0.4115,
+   "actual": 0.4464,
+   "n": 1223,
    "proj": 2.329,
-   "goals": 2.503
+   "goals": 2.498
   },
   {
    "pred": 0.4772,
-   "actual": 0.5159,
-   "n": 1669,
+   "actual": 0.5149,
+   "n": 1680,
    "proj": 2.583,
-   "goals": 2.718
+   "goals": 2.717
   },
   {
-   "pred": 0.5263,
-   "actual": 0.5441,
-   "n": 2395,
+   "pred": 0.5262,
+   "actual": 0.5444,
+   "n": 2410,
    "proj": 2.783,
-   "goals": 2.868
+   "goals": 2.87
   },
   {
    "pred": 0.5753,
-   "actual": 0.5858,
-   "n": 2704,
+   "actual": 0.5856,
+   "n": 2722,
    "proj": 2.994,
-   "goals": 2.982
+   "goals": 2.984
   },
   {
-   "pred": 0.6239,
-   "actual": 0.6387,
-   "n": 2430,
+   "pred": 0.624,
+   "actual": 0.6394,
+   "n": 2449,
    "proj": 3.219,
-   "goals": 3.24
+   "goals": 3.243
   },
   {
    "pred": 0.6733,
-   "actual": 0.6743,
-   "n": 1796,
+   "actual": 0.6742,
+   "n": 1808,
    "proj": 3.47,
-   "goals": 3.429
+   "goals": 3.428
   },
   {
-   "pred": 0.7484,
-   "actual": 0.7364,
-   "n": 1874,
+   "pred": 0.7483,
+   "actual": 0.7362,
+   "n": 1888,
    "proj": 3.928,
-   "goals": 3.708
+   "goals": 3.709
   }
  ],
  "proj_mean": 3.076,
@@ -558,6 +558,14 @@
    "pp_pk": 0.0,
    "l5": 0.0,
    "luck": 0.104
+  },
+  "2026-27 (to date)": {
+   "goalie": 0.112,
+   "defense": 0.296,
+   "offense": 0.395,
+   "pp_pk": 0.197,
+   "l5": 0.0,
+   "luck": 0.0
   }
  },
  "suggested_w": {
@@ -715,11 +723,11 @@
   },
   {
    "season": "2026-27 (to date)",
-   "n": 962,
-   "board": 0.6232,
-   "sheet": 0.576,
-   "proj": 0.6185,
-   "over": 0.5998
+   "n": 1060,
+   "board": 0.6263,
+   "sheet": 0.5733,
+   "proj": 0.6225,
+   "over": 0.5991
   }
  ],
  "rules": {

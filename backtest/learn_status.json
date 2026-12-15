@@ -1,7 +1,7 @@
 {
- "date": "2026-12-07",
- "data_through": "2026-12-06",
- "current_n": 962,
+ "date": "2026-12-15",
+ "data_through": "2026-12-13",
+ "current_n": 1060,
  "model_version": 1,
  "current": {
   "goalie": 0.2,
@@ -14,41 +14,34 @@
  "target": {
   "goalie": 0.15,
   "def": 0.35,
-  "off": 0.4,
+  "off": 0.45,
   "st": 0.0,
   "l5": 0.0,
-  "fin": 0.1
+  "fin": 0.05
  },
  "candidate": {
   "goalie": 0.15,
   "def": 0.35,
-  "off": 0.4,
+  "off": 0.45,
   "st": 0.0,
   "l5": 0.0,
-  "fin": 0.1
+  "fin": 0.05
  },
  "metrics": {
-  "val_n": 604,
-  "val_cur": 0.6155,
-  "val_new": 0.6101,
-  "val_target": 0.6101,
+  "val_n": 608,
+  "val_cur": 0.6135,
+  "val_new": 0.6109,
+  "val_target": 0.6109,
   "prev_cur": 0.5747,
-  "prev_new": 0.5772
+  "prev_new": 0.5776
  },
  "measured": {
-  "home": 1.033,
-  "away": 0.967,
-  "b2b": 0.917,
-  "oppB2b": 1.032
+  "home": 1.034,
+  "away": 0.966,
+  "b2b": 0.914,
+  "oppB2b": 1.036
  },
  "decision": "kept",
- "reason": "New weights didn't beat the current ones on the last 42 days (0.610 vs 0.615).",
- "alerts": [
-  {
-   "key": "projection-effects",
-   "level": "watch",
-   "title": "Home ice or rest effects have drifted",
-   "body": "Measured over the last three seasons: oppB2b \u00d71.032 (board uses \u00d71.06). Update model.json \u2192 projection if this holds for a few weeks."
-  }
- ]
+ "reason": "New weights didn't beat the current ones on the last 42 days (0.611 vs 0.613).",
+ "alerts": []
 }
