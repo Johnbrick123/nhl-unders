@@ -1,0 +1,30 @@
+# One-off diagnostic: try variants of the NHL stats report URL from a GitHub runner.
+name: Probe data sources
+on:
+  workflow_dispatch: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Try URL variants
+        run: |
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          try() { # label, url
+            code=$(curl -sS -A "$UA" -o /tmp/body -w '%{http_code}' "$2" || echo ERR)
+            echo "== $1 -> HTTP $code, $(wc -c </tmp/body) bytes"
+            head -c 300 /tmp/body; echo; echo
+          }
+          try "A current (limit=-1, %20)"      'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=seasonId=20262027%20and%20gameTypeId=2&limit=-1'
+          try "B no limit"                     'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=seasonId=20262027%20and%20gameTypeId=2'
+          try "C limit=50"                     'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=seasonId=20262027%20and%20gameTypeId=2&limit=50'
+          try "D limit=100 start=0"            'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=seasonId=20262027%20and%20gameTypeId=2&start=0&limit=100'
+          try "E webapp style"                 'https://api.nhle.com/stats/rest/en/team/summary?isAggregate=false&isGame=false&start=0&limit=50&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
+          try "F webapp + sort + fact"         'https://api.nhle.com/stats/rest/en/team/summary?isAggregate=false&isGame=false&sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%5D&start=0&limit=50&factCayenneExp=gamesPlayed%3E%3D1&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
+          try "G only seasonId"                'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=seasonId=20262027'
+          try "H plus-encoded spaces"          'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=seasonId=20262027+and+gameTypeId=2&limit=-1'
+          try "I no params"                    'https://api.nhle.com/stats/rest/en/team/summary'
+          try "J team list (known good)"       'https://api.nhle.com/stats/rest/en/team'
+          try "K powerplay limit=50"           'https://api.nhle.com/stats/rest/en/team/powerplay?cayenneExp=seasonId=20262027%20and%20gameTypeId=2&limit=50'
+          try "L MoneyPuck teams csv"          'https://moneypuck.com/moneypuck/playerData/seasonSummary/2026/regular/teams.csv'
+          try "M api-web roster"               'https://api-web.nhle.com/v1/roster/TOR/current'
