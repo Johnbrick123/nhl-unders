@@ -5,7 +5,7 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Try URL variants
         run: |
@@ -15,21 +15,48 @@ jobs:
             echo "== $1 -> HTTP $code, $(wc -c </tmp/body) bytes"
             head -c 300 /tmp/body; echo; echo
           }
-          try "N range only" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "O range + limit=-1" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027&limit=-1'
-          try "P range + limit=50" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027&limit=50'
-          try "Q range + start=0&limit=50" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027&start=0&limit=50'
-          try "R range + isAggregate=false&isGame=false" 'https://api.nhle.com/stats/rest/en/team/summary?isAggregate=false&isGame=false&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "S range + isAggregate=false" 'https://api.nhle.com/stats/rest/en/team/summary?isAggregate=false&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "T range + isGame=false" 'https://api.nhle.com/stats/rest/en/team/summary?isGame=false&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "U season first then gameType" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027%20and%20gameTypeId=2'
-          try "V gameTypeId then seasonId= (eq)" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId=20262027'
-          try "W range >= first" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3E%3D20262027%20and%20seasonId%3C%3D20262027'
-          try "X powerplay range" 'https://api.nhle.com/stats/rest/en/team/powerplay?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "Y penaltykill range" 'https://api.nhle.com/stats/rest/en/team/penaltykill?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "Z prior season range" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20252026%20and%20seasonId%3E%3D20252026'
-          try "AA prior season range + limit=-1" 'https://api.nhle.com/stats/rest/en/team/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20252026%20and%20seasonId%3E%3D20252026&limit=-1'
-          try "AB goalie summary range" 'https://api.nhle.com/stats/rest/en/goalie/summary?cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027&limit=-1'
-          try "AC range + sort json" 'https://api.nhle.com/stats/rest/en/team/summary?sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%5D&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "AD range + factCayenneExp" 'https://api.nhle.com/stats/rest/en/team/summary?factCayenneExp=gamesPlayed%3E%3D1&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
-          try "AE api-web roster follow redirect" 'https://api-web.nhle.com/v1/roster/TOR/current'
+          B='https://api.nhle.com/stats/rest/en/team/summary?'
+          C='cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D20262027'
+          S3='sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22wins%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22teamFullName%22%2C%22direction%22%3A%22ASC%22%7D%5D'
+          S1='sort=%5B%7B%22property%22%3A%22teamFullName%22%2C%22direction%22%3A%22ASC%22%7D%5D'
+          try "P1 full webapp shape, 3-key sort, limit=50"   "${B}isAggregate=false&isGame=false&${S3}&start=0&limit=50&factCayenneExp=gamesPlayed%3E%3D1&${C}"
+          try "P2 same, limit=100"                           "${B}isAggregate=false&isGame=false&${S3}&start=0&limit=100&factCayenneExp=gamesPlayed%3E%3D1&${C}"
+          try "P3 same, no factCayenneExp"                   "${B}isAggregate=false&isGame=false&${S3}&start=0&limit=50&${C}"
+          try "P4 same, 1-key sort teamFullName"             "${B}isAggregate=false&isGame=false&${S1}&start=0&limit=50&factCayenneExp=gamesPlayed%3E%3D1&${C}"
+          try "P5 isAggregate=false + canonical only"        "${B}isAggregate=false&${C}"
+          try "P6 isAggregate=false&isGame=false + canonical" "${B}isAggregate=false&isGame=false&${C}"
+          try "P7 canonical + 3-key sort only"               "${B}${S3}&${C}"
+          try "P8 canonical + fact only"                     "${B}factCayenneExp=gamesPlayed%3E%3D1&${C}"
+          try "P9 canonical + start/limit + 3-key sort"      "${B}${S3}&start=0&limit=50&${C}"
+          try "P10 canonical + isAggregate/isGame + 3-key sort" "${B}isAggregate=false&isGame=false&${S3}&${C}"
+          try "P11 canonical + isAggregate/isGame + sort + fact" "${B}isAggregate=false&isGame=false&${S3}&factCayenneExp=gamesPlayed%3E%3D1&${C}"
+          try "P12 cayenneExp first, then the rest"          "${B}${C}&isAggregate=false&isGame=false&${S3}&start=0&limit=50&factCayenneExp=gamesPlayed%3E%3D1"
+          SID='sort=%5B%7B%22property%22%3A%22teamId%22%2C%22direction%22%3A%22ASC%22%7D%5D'
+          CP='cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D20252026%20and%20seasonId%3E%3D20252026'
+          try "P13 shot-analytics shape, sort teamId, limit=100"   "${B}isAggregate=false&isGame=false&${SID}&start=0&limit=100&${C}"
+          try "P14 same, sort teamFullName"                          "${B}isAggregate=false&isGame=false&${S1}&start=0&limit=100&${C}"
+          try "P15 powerplay, shot-analytics shape"                   "https://api.nhle.com/stats/rest/en/team/powerplay?isAggregate=false&isGame=false&${SID}&start=0&limit=100&${C}"
+          try "P16 penaltykill, shot-analytics shape"                 "https://api.nhle.com/stats/rest/en/team/penaltykill?isAggregate=false&isGame=false&${SID}&start=0&limit=100&${C}"
+          try "P17 prior season, shot-analytics shape"                "${B}isAggregate=false&isGame=false&${SID}&start=0&limit=100&${CP}"
+          try "P18 goalie summary, shot-analytics shape (playerId)"   "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=false&sort=%5B%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&start=0&limit=100&${C}"
+      - name: Find the request nhl.com/stats itself sends
+        run: |
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          mkdir -p /tmp/site && cd /tmp/site
+          code=$(curl -sSL -A "$UA" -o page.html -w '%{http_code}' 'https://www.nhl.com/stats/teams' || echo ERR)
+          echo "stats page HTTP $code, $(wc -c <page.html) bytes"
+          grep -o 'src="[^"]*\.js[^"]*"' page.html | sed 's/src="//;s/"$//' | sort -u > scripts.txt || true
+          grep -o 'https\?://[^"'"'"' ]*\.js' page.html | sort -u >> scripts.txt || true
+          echo "script urls: $(wc -l <scripts.txt)"; head -40 scripts.txt
+          i=0
+          while read -r u; do
+            case "$u" in http*) ;; /*) u="https://www.nhl.com$u";; *) u="https://www.nhl.com/$u";; esac
+            i=$((i+1)); curl -sSL -A "$UA" -o "b$i.js" "$u" || continue
+            if grep -q 'stats/rest' "b$i.js"; then
+              echo "##### $u ($(wc -c <"b$i.js") bytes) mentions stats/rest"
+              grep -o '.\{0,400\}stats/rest.\{0,600\}' "b$i.js" | head -c 6000; echo
+              echo "--- factCayenneExp contexts"; grep -o '.\{0,500\}factCayenneExp.\{0,500\}' "b$i.js" | head -c 6000; echo
+              echo "--- isAggregate contexts"; grep -o '.\{0,300\}isAggregate.\{0,300\}' "b$i.js" | head -c 4000; echo
+            fi
+          done < scripts.txt
+          echo "done scanning $i bundles"
