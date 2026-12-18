@@ -37,9 +37,15 @@ def season_ids(today):
 
 
 def nhl_stats(report, start_year, kind="team"):
+    # Since 2026-12-17 the stats API validates the request shape and answers 400
+    # "Unsupported request (...)" to anything else: the filter must read gameTypeId,
+    # then a seasonId<= / seasonId>= range, sorted by the row id, with isAggregate,
+    # isGame, start and limit present. Rows are capped at 100 (32 teams fit).
     sid = f"{start_year}{start_year + 1}"
+    sort = "%5B%7B%22property%22%3A%22teamId%22%2C%22direction%22%3A%22ASC%22%7D%5D"
     url = (f"https://api.nhle.com/stats/rest/en/{kind}/{report}"
-           f"?cayenneExp=seasonId={sid}%20and%20gameTypeId=2&limit=-1")
+           f"?isAggregate=false&isGame=false&sort={sort}&start=0&limit=100"
+           f"&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D{sid}%20and%20seasonId%3E%3D{sid}")
     try:
         return get(url)["data"]
     except Exception:
