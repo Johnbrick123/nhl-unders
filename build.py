@@ -25,8 +25,9 @@ def get(url, as_json=True, tries=3):
             with urllib.request.urlopen(req, timeout=30) as r:
                 body = r.read().decode("utf-8")
             return json.loads(body) if as_json else body
-        except Exception:
+        except Exception as e:
             if i == tries - 1:
+                print(f"fetch failed after {tries} tries: {url} -> {e!r}", file=sys.stderr)
                 raise
 
 
@@ -42,6 +43,7 @@ def nhl_stats(report, start_year, kind="team"):
     try:
         return get(url)["data"]
     except Exception:
+        print(f"warning: no NHL {kind}/{report} rows for {sid}", file=sys.stderr)
         return []
 
 
@@ -50,6 +52,7 @@ def moneypuck(kind, start_year):
     try:
         return list(csv.DictReader(io.StringIO(get(url, as_json=False))))
     except Exception:
+        print(f"warning: no MoneyPuck {kind} rows for {start_year}", file=sys.stderr)
         return []
 
 
