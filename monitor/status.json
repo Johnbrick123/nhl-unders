@@ -3,7 +3,7 @@
  "logged": 1134,
  "graded": 1122,
  "today": "2026-12-19",
- "built": "2026-12-19 18:27",
+ "built": "2026-12-19 21:19",
  "model_version": 1,
  "weights": {
   "goalie": 0.2,
@@ -187,8 +187,8 @@
  },
  "goalie_accuracy": {
   "Confirmed": {
-   "n": 596,
-   "right": 596
+   "n": 598,
+   "right": 598
   },
   "Likely": {
    "n": 159,
@@ -208,7 +208,7 @@
    "date": "2026-12-19",
    "rows": 18,
    "graded": 6,
-   "proj": 3.0176666666666665,
+   "proj": 3.0182222222222226,
    "goals": 2.8333333333333335,
    "red_n": 1,
    "red_under": 1,
