@@ -1,7 +1,7 @@
 {
- "date": "2026-12-15",
- "data_through": "2026-12-13",
- "current_n": 1060,
+ "date": "2026-12-21",
+ "data_through": "2026-12-20",
+ "current_n": 1168,
  "model_version": 1,
  "current": {
   "goalie": 0.2,
@@ -13,35 +13,35 @@
  },
  "target": {
   "goalie": 0.15,
-  "def": 0.35,
-  "off": 0.45,
+  "def": 0.4,
+  "off": 0.4,
   "st": 0.0,
   "l5": 0.0,
   "fin": 0.05
  },
  "candidate": {
   "goalie": 0.15,
-  "def": 0.35,
-  "off": 0.45,
+  "def": 0.4,
+  "off": 0.4,
   "st": 0.0,
   "l5": 0.0,
   "fin": 0.05
  },
  "metrics": {
-  "val_n": 608,
-  "val_cur": 0.6135,
-  "val_new": 0.6109,
-  "val_target": 0.6109,
+  "val_n": 616,
+  "val_cur": 0.5793,
+  "val_new": 0.577,
+  "val_target": 0.577,
   "prev_cur": 0.5747,
-  "prev_new": 0.5776
+  "prev_new": 0.5757
  },
  "measured": {
-  "home": 1.034,
-  "away": 0.966,
-  "b2b": 0.914,
-  "oppB2b": 1.036
+  "home": 1.033,
+  "away": 0.967,
+  "b2b": 0.915,
+  "oppB2b": 1.041
  },
  "decision": "kept",
- "reason": "New weights didn't beat the current ones on the last 42 days (0.611 vs 0.613).",
+ "reason": "New weights didn't beat the current ones on the last 42 days (0.577 vs 0.579).",
  "alerts": []
 }
