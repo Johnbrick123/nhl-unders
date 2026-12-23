@@ -3,7 +3,7 @@
  "logged": 1182,
  "graded": 1182,
  "today": "2026-12-23",
- "built": "2026-12-23 00:51",
+ "built": "2026-12-23 14:33",
  "model_version": 1,
  "weights": {
   "goalie": 0.2,
@@ -187,16 +187,16 @@
  },
  "goalie_accuracy": {
   "Confirmed": {
-   "n": 635,
-   "right": 635
+   "n": 637,
+   "right": 637
   },
   "Likely": {
-   "n": 165,
-   "right": 163
+   "n": 166,
+   "right": 164
   },
   "Projected": {
-   "n": 310,
-   "right": 235
+   "n": 311,
+   "right": 236
   },
   "Default": {
    "n": 68,
