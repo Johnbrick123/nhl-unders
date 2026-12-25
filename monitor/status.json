@@ -2,8 +2,8 @@
  "season": "2026-27",
  "logged": 1182,
  "graded": 1182,
- "today": "2026-12-24",
- "built": "2026-12-24 00:55",
+ "today": "2026-12-25",
+ "built": "2026-12-25 00:50",
  "model_version": 1,
  "weights": {
   "goalie": 0.2,
