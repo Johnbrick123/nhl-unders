@@ -3,7 +3,7 @@
  "logged": 1290,
  "graded": 1280,
  "today": "2027-01-01",
- "built": "2027-01-01 01:39",
+ "built": "2027-01-01 15:49",
  "model_version": 1,
  "weights": {
   "goalie": 0.2,
@@ -208,7 +208,7 @@
    "date": "2027-01-01",
    "rows": 10,
    "graded": 0,
-   "proj": 3.119,
+   "proj": 3.1065,
    "goals": null,
    "red_n": 0,
    "red_under": 0,
