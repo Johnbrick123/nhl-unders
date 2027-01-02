@@ -102,4 +102,5 @@ $('#learnlede').textContent=L?`Last learner run ${L.date}: ${L.decision}. ${L.re
 $('#hist').innerHTML=`<thead><tr><th class="l">Version</th><th class="l">Date</th>${Object.keys(WL).map(k=>`<th>${WL[k]}</th>`).join('')}<th class="l">Why</th></tr></thead><tbody>${
   [...S.history].reverse().map(h=>`<tr><td class="l">v${h.version}</td><td class="l">${h.date}</td>${Object.keys(WL).map(k=>`<td>${Math.round((h.weights[k]||0)*100)}%</td>`).join('')}<td class="wrap">${h.why}</td></tr>`).join('')}</tbody>`;
 </script>
+<script data-goatcounter="https://johnbrickpicks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
