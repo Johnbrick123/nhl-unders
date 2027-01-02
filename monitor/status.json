@@ -1,9 +1,9 @@
 {
  "season": "2026-27",
- "logged": 1290,
+ "logged": 1318,
  "graded": 1290,
- "today": "2027-01-01",
- "built": "2027-01-01 20:56",
+ "today": "2027-01-02",
+ "built": "2027-01-02 00:56",
  "model_version": 1,
  "weights": {
   "goalie": 0.2,
@@ -187,12 +187,12 @@
  },
  "goalie_accuracy": {
   "Confirmed": {
-   "n": 692,
-   "right": 692
+   "n": 693,
+   "right": 693
   },
   "Likely": {
-   "n": 183,
-   "right": 181
+   "n": 184,
+   "right": 182
   },
   "Projected": {
    "n": 345,
@@ -204,6 +204,16 @@
   }
  },
  "days": [
+  {
+   "date": "2027-01-02",
+   "rows": 28,
+   "graded": 0,
+   "proj": 3.0437857142857143,
+   "goals": null,
+   "red_n": 0,
+   "red_under": 0,
+   "default_goalies": 0
+  },
   {
    "date": "2027-01-01",
    "rows": 10,
@@ -333,18 +343,8 @@
    "red_n": 4,
    "red_under": 2,
    "default_goalies": 0
-  },
-  {
-   "date": "2026-12-16",
-   "rows": 8,
-   "graded": 8,
-   "proj": 3.232,
-   "goals": 3.375,
-   "red_n": 2,
-   "red_under": 0,
-   "default_goalies": 0
   }
  ],
- "games_today": 5,
+ "games_today": 14,
  "alerts": []
 }
